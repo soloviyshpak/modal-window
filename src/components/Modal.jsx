@@ -1,16 +1,22 @@
 import Button from './Button';
 
-export default function Modal({ setIsModalOpen }) {
+export default function Modal({
+  title,
+  content,
+  showCloseButton,
+  setIsModalOpen,
+}) {
   return (
     <div className="overlay" onClick={() => setIsModalOpen(false)}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <Button type="closeButton" onClick={() => setIsModalOpen(false)}>
-          &times;
-        </Button>
-        <h2 className="modalHeader">Confirm Your Action</h2>
-        <div className="modalBody">
-          Are you sure you want to proceed? This action cannot be undone.
-        </div>
+        {showCloseButton && (
+          <Button type="closeButton" onClick={() => setIsModalOpen(false)}>
+            &times;
+          </Button>
+        )}
+
+        <h2 className="modalHeader">{title}</h2>
+        <div className="modalBody">{content}</div>
         <div className="modalFooter">
           <Button type="secondaryButton" onClick={() => setIsModalOpen(false)}>
             Cancel

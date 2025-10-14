@@ -13,7 +13,14 @@ export default function Main({ isModalOpen, setIsModalOpen }) {
         Open Modal
       </Button>
 
-      {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
+      {isModalOpen && (
+        <Modal
+          title="Confirm Your Action"
+          content="Are you sure you want to proceed? This action cannot be undone."
+          showCloseButton
+          setIsModalOpen={setIsModalOpen}
+        />
+      )}
     </>
   );
 }
