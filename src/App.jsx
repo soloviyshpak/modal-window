@@ -77,9 +77,20 @@ import Main from './components/Main';
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  function openModal() {
+    setIsModalOpen(true);
+  }
+  function closeModal() {
+    setIsModalOpen(false);
+  }
+
   return (
     <div className="app">
-      <Main isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
+      <Main
+        isModalOpen={isModalOpen}
+        openModal={openModal}
+        closeModal={closeModal}
+      />
     </div>
   );
 }
