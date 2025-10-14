@@ -1,0 +1,18 @@
+import Button from './Button';
+import Modal from './Modal';
+
+export default function Main({ isModalOpen, setIsModalOpen }) {
+  return (
+    <>
+      <h1 className="title">Universal Modal Component</h1>
+      <Button
+        text="Open Modal"
+        type="button"
+        onClick={() => setIsModalOpen(true)}
+        setIsModalOpen={setIsModalOpen}
+      />
+
+      {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
+    </>
+  );
+}

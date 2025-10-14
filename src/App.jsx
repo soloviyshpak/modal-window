@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './index.css';
+import Main from './components/Main';
 
 //Rus
 // 1. Создайте отдельные компоненты:
@@ -78,53 +79,8 @@ function App() {
 
   return (
     <div className="app">
-      <h1 className="title">Universal Modal Component</h1>
-      <Button
-        text="Open Modal"
-        type="button"
-        onClick={() => setIsModalOpen(true)}
-        setIsModalOpen={setIsModalOpen}
-      />
-
-      {isModalOpen && (
-        <div className="overlay" onClick={() => setIsModalOpen(false)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <Button
-              text="&times;"
-              type="closeButton"
-              onClick={() => setIsModalOpen(false)}
-            />
-            <h2 className="modalHeader">Confirm Your Action</h2>
-            <div className="modalBody">
-              Are you sure you want to proceed? This action cannot be undone.
-            </div>
-            <div className="modalFooter">
-              <Button
-                text="Cancel"
-                type="secondaryButton"
-                onClick={() => setIsModalOpen(false)}
-              />
-              <Button
-                text="Yes, Continue"
-                type="primaryButton"
-                onClick={() => {
-                  alert('Ok');
-                  setIsModalOpen(false);
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <Main isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
     </div>
-  );
-}
-
-function Button({ text, type, onClick }) {
-  return (
-    <button className={type} onClick={onClick}>
-      {text}
-    </button>
   );
 }
 
