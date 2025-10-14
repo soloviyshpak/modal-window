@@ -120,7 +120,7 @@ function App() {
   );
 }
 
-function Button({ text, type, onClick, setIsModalOpen }) {
+function Button({ text, type, onClick }) {
   return (
     <button className={type} onClick={onClick}>
       {text}
