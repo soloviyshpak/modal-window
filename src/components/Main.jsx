@@ -1,7 +1,6 @@
 import Button from './Button';
-import Modal from './Modal';
 
-export default function Main({ isModalOpen, openModal, closeModal }) {
+export default function Main({ isModalOpen, openModal, children }) {
   return (
     <>
       <h1 className="title">Universal Modal Component</h1>
@@ -9,14 +8,7 @@ export default function Main({ isModalOpen, openModal, closeModal }) {
         Open Modal
       </Button>
 
-      {isModalOpen && (
-        <Modal
-          title="Confirm Your Action"
-          content="Are you sure you want to proceed? This action cannot be undone."
-          showCloseButton
-          closeModal={closeModal}
-        />
-      )}
+      {isModalOpen && children}
     </>
   );
 }
