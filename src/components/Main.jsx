@@ -6,11 +6,12 @@ export default function Main({ isModalOpen, setIsModalOpen }) {
     <>
       <h1 className="title">Universal Modal Component</h1>
       <Button
-        text="Open Modal"
         type="button"
         onClick={() => setIsModalOpen(true)}
         setIsModalOpen={setIsModalOpen}
-      />
+      >
+        Open Modal
+      </Button>
 
       {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
     </>
